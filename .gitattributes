@@ -1,0 +1,2 @@
+# The frozen manifest hashes raw bytes: force LF so a CRLF checkout (Windows) cannot change any hash.
+* text=auto eol=lf

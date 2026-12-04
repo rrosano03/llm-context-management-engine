@@ -1,0 +1,47 @@
+{
+  "name": "llm-context-management-engine",
+  "version": "1.0.0",
+  "description": "CLI chatbot with SQLite session persistence and four LLM context management strategies (full history, sliding window, token budget, incremental summarization). Academic project.",
+  "scripts": {
+    "start": "tsx --disable-warning=ExperimentalWarning src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --import ./scripts/support/offline-env.ts --disable-warning=ExperimentalWarning --test --test-reporter=spec \"tests/**/*.test.ts\"",
+    "coverage": "tsx --import ./scripts/support/offline-env.ts --disable-warning=ExperimentalWarning --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-lines=88 --test-reporter=spec \"tests/**/*.test.ts\"",
+    "benchmark": "tsx --import ./scripts/support/offline-env.ts --disable-warning=ExperimentalWarning scripts/benchmark.ts",
+    "eval": "tsx --import ./scripts/support/offline-env.ts --disable-warning=ExperimentalWarning scripts/eval.ts",
+    "demo": "tsx --import ./scripts/support/offline-env.ts --disable-warning=ExperimentalWarning scripts/demo.ts",
+    "charts": "tsx --import ./scripts/support/offline-env.ts --disable-warning=ExperimentalWarning scripts/m3Charts.ts",
+    "smoke": "tsx --import ./scripts/support/offline-env.ts --disable-warning=ExperimentalWarning scripts/smoke.ts",
+    "protocol:freeze": "tsx --disable-warning=ExperimentalWarning scripts/freezeProtocol.ts",
+    "ci:hygiene": "tsx --disable-warning=ExperimentalWarning scripts/ci/check-hygiene.ts",
+    "ci:manifest": "tsx --disable-warning=ExperimentalWarning scripts/ci/verify-manifest.ts",
+    "ci:generated": "sh scripts/ci/check-generated.sh",
+    "env:setup": "node -e \"const fs=require('fs');try{fs.copyFileSync('.env.example','.env.local',fs.constants.COPYFILE_EXCL);fs.chmodSync('.env.local',0o600);console.log('.env.local created (permission 600)')}catch(e){if(e.code==='EEXIST'){console.log('.env.local already exists; not overwritten')}else{throw e}}\""
+  },
+  "keywords": [
+    "chatbot",
+    "context-engineering",
+    "sqlite",
+    "openai",
+    "cli",
+    "llm",
+    "token-budget",
+    "summarization"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "openai": "^7.69.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  }
+}

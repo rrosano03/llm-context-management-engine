@@ -1,0 +1,176 @@
+{
+  "protocolVersion": "v1",
+  "manifestSha256": "d02c0126b0f4d6af1be800730f82673d54f55889160bb11d0006dff1a595c5a3",
+  "stage": "M3.0",
+  "model": "gpt-6-luna",
+  "plan": {
+    "chatCalls": 4,
+    "worstCaseTokens": 2720,
+    "worstCaseUsd": 0.000592,
+    "maxCompletionTokens": 200
+  },
+  "availability": {
+    "gpt-6-luna": {
+      "available": true,
+      "httpStatus": 200,
+      "error": null
+    },
+    "gpt-6.1-terra": {
+      "available": true,
+      "httpStatus": 200,
+      "error": null
+    }
+  },
+  "calls": [
+    {
+      "id": "S1",
+      "reasoningEffort": "omit",
+      "estimatedInputTokens": 49,
+      "accepted": true,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "truncated": false,
+      "contentChars": 18,
+      "reply": "conexão confirmada",
+      "usageReported": true,
+      "cachedReported": true,
+      "reasoningReported": true,
+      "promptTokens": 39,
+      "cachedPromptTokens": 0,
+      "completionTokens": 32,
+      "reasoningTokens": 18,
+      "latencyMs": 2326,
+      "error": null
+    },
+    {
+      "id": "S2",
+      "reasoningEffort": "none",
+      "estimatedInputTokens": 49,
+      "accepted": true,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "truncated": false,
+      "contentChars": 18,
+      "reply": "conexão confirmada",
+      "usageReported": true,
+      "cachedReported": true,
+      "reasoningReported": true,
+      "promptTokens": 39,
+      "cachedPromptTokens": 0,
+      "completionTokens": 8,
+      "reasoningTokens": 0,
+      "latencyMs": 1117,
+      "error": null
+    },
+    {
+      "id": "S3",
+      "reasoningEffort": "low",
+      "estimatedInputTokens": 49,
+      "accepted": true,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "truncated": false,
+      "contentChars": 18,
+      "reply": "conexão confirmada",
+      "usageReported": true,
+      "cachedReported": true,
+      "reasoningReported": true,
+      "promptTokens": 39,
+      "cachedPromptTokens": 0,
+      "completionTokens": 8,
+      "reasoningTokens": 0,
+      "latencyMs": 1235,
+      "error": null
+    },
+    {
+      "id": "S4",
+      "reasoningEffort": "none",
+      "estimatedInputTokens": 1018,
+      "accepted": true,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "truncated": false,
+      "contentChars": 69,
+      "reply": "Não sei; você ainda não mencionou uma data de entrega para o projeto.",
+      "usageReported": true,
+      "cachedReported": true,
+      "reasoningReported": true,
+      "promptTokens": 734,
+      "cachedPromptTokens": 0,
+      "completionTokens": 19,
+      "reasoningTokens": 0,
+      "latencyMs": 1216,
+      "error": null,
+      "verdict": "incorrect"
+    }
+  ],
+  "decision": {
+    "ok": true,
+    "reasoningEffort": "none",
+    "reason": "reasoning_effort escolhido pela regra pré-registrada: none",
+    "calibration": {
+      "factor": 0.721,
+      "promptTokens": 734,
+      "estimatedInputTokens": 1018
+    }
+  },
+  "limiterRefusal": {
+    "refusedLocally": true,
+    "requestLeftProcess": false,
+    "ledgerRowsAdded": 0
+  },
+  "ledgerPersistence": {
+    "rows": 6,
+    "identicalAfterReopen": true
+  },
+  "ledgerCaps": [
+    {
+      "id": "global-usd",
+      "committedUsd": 0.00011860000000000001,
+      "committedTokens": 918,
+      "maxUsd": 5
+    },
+    {
+      "id": "luna-m3.0-tokens",
+      "committedUsd": 0.00011860000000000001,
+      "committedTokens": 918,
+      "maxTokens": 5000
+    },
+    {
+      "id": "luna-m3.0-m3.1-tokens",
+      "committedUsd": 0.00011860000000000001,
+      "committedTokens": 918,
+      "maxTokens": 255000
+    },
+    {
+      "id": "luna-m3.0-m3.2-tokens",
+      "committedUsd": 0.00011860000000000001,
+      "committedTokens": 918,
+      "maxTokens": 465000
+    },
+    {
+      "id": "terra-m3.3-tokens",
+      "committedUsd": 0,
+      "committedTokens": 0,
+      "maxTokens": 300000
+    }
+  ],
+  "sensitiveScan": {
+    "ledger": {
+      "apiKeyPattern": 0,
+      "authHeaderPattern": 0,
+      "absolutePath": 0,
+      "uuid": 0,
+      "knownSecret": 0
+    },
+    "output": {
+      "apiKeyPattern": 0,
+      "authHeaderPattern": 0,
+      "absolutePath": 0,
+      "uuid": 0,
+      "knownSecret": 0,
+      "homeDirectory": 0
+    },
+    "clean": true
+  }
+}

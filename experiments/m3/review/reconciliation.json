@@ -1,0 +1,56 @@
+{
+  "n": 84,
+  "agreement": 84,
+  "kappa": 1.0,
+  "groups": {
+    "M3.3|gpt-6.1-terra|paraphrased|summary": {
+      "n": 14,
+      "A_correto": 10,
+      "B_correto": 10,
+      "det_correct": 10,
+      "A_abst": 2,
+      "B_abst": 2
+    },
+    "M3.1|gpt-6-luna|paraphrased|summary": {
+      "n": 14,
+      "A_correto": 10,
+      "B_correto": 10,
+      "det_correct": 10,
+      "A_abst": 3,
+      "B_abst": 3
+    },
+    "M3.1|gpt-6-luna|canonical|summary": {
+      "n": 14,
+      "A_correto": 12,
+      "B_correto": 12,
+      "det_correct": 12,
+      "A_abst": 1,
+      "B_abst": 1
+    },
+    "M3.2|gpt-6-luna|paraphrased|sliding": {
+      "n": 14,
+      "A_correto": 3,
+      "B_correto": 3,
+      "det_correct": 3,
+      "A_abst": 9,
+      "B_abst": 9
+    },
+    "M3.3|gpt-6.1-terra|paraphrased|sliding": {
+      "n": 14,
+      "A_correto": 4,
+      "B_correto": 4,
+      "det_correct": 4,
+      "A_abst": 9,
+      "B_abst": 9
+    },
+    "M3.2|gpt-6-luna|paraphrased|token": {
+      "n": 14,
+      "A_correto": 5,
+      "B_correto": 5,
+      "det_correct": 5,
+      "A_abst": 7,
+      "B_abst": 7
+    }
+  },
+  "divergences": []
+}

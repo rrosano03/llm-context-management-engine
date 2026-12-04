@@ -1,0 +1,33 @@
+#!/bin/sh
+# Local pre-push gate: runs the repository hygiene check and the frozen-manifest check, and blocks the
+# push when either fails. It is NOT installed automatically: each clone opts in.
+#
+# Install (once per clone; it only changes this clone's local git config):
+#
+#   git config core.hooksPath scripts/hooks
+#
+# Uninstall:  git config --unset core.hooksPath
+# Bypass (emergencies only, the CI hygiene job still runs after the push):  git push --no-verify
+#
+# What it checks: the CURRENT work tree's candidate set (`git ls-files --cached --others
+# --exclude-standard`), not the commits being pushed. Run it with a clean tree, and run a full-history
+# secret scan with a dedicated scanner once before any visibility change: this hook does not look at
+# history. Requires `npm ci` to have been run (it uses the local tsx).
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+
+# These checks never need the API: keep any developer key and provider out of them.
+OPENAI_API_KEY=
+LLM_PROVIDER=mock
+export OPENAI_API_KEY LLM_PROVIDER
+
+if ! npm run --silent ci:hygiene; then
+  echo "pre-push: hygiene check failed; push blocked (fix the findings above)." >&2
+  exit 1
+fi
+if ! npm run --silent ci:manifest; then
+  echo "pre-push: frozen-manifest check failed; push blocked." >&2
+  exit 1
+fi
+echo "pre-push: hygiene and manifest checks passed."

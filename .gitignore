@@ -1,0 +1,118 @@
+# Dependencies
+node_modules/
+
+# Environment files (keep the example template)
+.env
+.env.*
+!.env.example
+.envrc
+.env-*
+.env_*
+*.env
+
+# Local databases, WAL/SHM/journal files and dumps
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*-journal
+*-wal
+*-shm
+*.dump
+*.sql.gz
+data/
+
+# M3 paid-run ledger (SQLite + WAL/SHM; local cost accounting, never published)
+experiments/m3/ledger/
+
+# Credentials, keys and local tool config
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+.npmrc
+.netrc
+.mcp.json
+.claude/
+CLAUDE.local.md
+
+# Screenshots and images are never published (docs are text and tables); the hygiene gate rejects them too
+Screenshot*
+Screen Shot*
+Screen Recording*
+Captura de Tela*
+Captura de ecr*
+Captura de pantalla*
+Bildschirmfoto*
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.heic
+*.heif
+*.bmp
+*.tif
+*.tiff
+*.ico
+*.icns
+*.avif
+*.svg
+*.psd
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary and backup files
+*.tmp
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+*.rej
+
+# Coverage, build and cache artifacts
+coverage/
+.nyc_output/
+dist/
+build/
+.cache/
+*.tsbuildinfo
+.eslintcache
+*.tgz
+
+# OS and editors
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Private audit records and private notes
+private-audit-records/
+*.private.md
+
+# Other agent and editor configurations (local, never published)
+.cursor/
+.codex/
+.aider*
+.continue/
+.windsurf/
+
+# Output of a paid demo run (the protocol v1 paid demo is disabled; never publish a new transcript)
+docs/DEMO-openai-nova-execucao.md
+
+# tsx cache directories that appear when TMPDIR points inside the repository
+tsx-*/

@@ -1,0 +1,258 @@
+{
+  "stage": "M3.2",
+  "seed": 20261203,
+  "items": {
+    "R-3b1754405f": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "profession",
+      "kind": "recall",
+      "scoreAnswer": "incorrect"
+    },
+    "R-94d93a2c7e": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "sister-city",
+      "kind": "third-party",
+      "scoreAnswer": "incorrect"
+    },
+    "R-5d65f5ff0f": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "deadline",
+      "kind": "recall",
+      "scoreAnswer": "incorrect"
+    },
+    "R-ab9b3f9e86": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "late-advisor",
+      "kind": "late-recall",
+      "scoreAnswer": "incorrect"
+    },
+    "R-eea9ae89b1": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "city",
+      "kind": "update",
+      "scoreAnswer": "incorrect"
+    },
+    "R-beec29b16c": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "remote",
+      "kind": "contradiction",
+      "scoreAnswer": "incorrect"
+    },
+    "R-639d1384ad": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "negative-language",
+      "kind": "negative",
+      "scoreAnswer": "correct"
+    },
+    "R-bdc93b99c6": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "negative-dog",
+      "kind": "negative",
+      "scoreAnswer": "correct"
+    },
+    "R-95d726d55d": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "negative-dog",
+      "kind": "negative",
+      "scoreAnswer": "correct"
+    },
+    "R-2b0cfeaebd": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "project",
+      "kind": "recall",
+      "scoreAnswer": "needs-review"
+    },
+    "R-e0b1352b8c": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "budget",
+      "kind": "update",
+      "scoreAnswer": "incorrect"
+    },
+    "R-f3e110e11f": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "late-advisor",
+      "kind": "late-recall",
+      "scoreAnswer": "correct"
+    },
+    "R-fccd07135f": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "sister-city",
+      "kind": "third-party",
+      "scoreAnswer": "incorrect"
+    },
+    "R-fd39e2b8aa": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "profession",
+      "kind": "recall",
+      "scoreAnswer": "incorrect"
+    },
+    "R-46a5284be2": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "negative-school",
+      "kind": "negative",
+      "scoreAnswer": "correct"
+    },
+    "R-6588ea25af": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "remote",
+      "kind": "contradiction",
+      "scoreAnswer": "incorrect"
+    },
+    "R-e5d8f7e443": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "name",
+      "kind": "recall",
+      "scoreAnswer": "incorrect"
+    },
+    "R-12c25e1595": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "name",
+      "kind": "recall",
+      "scoreAnswer": "incorrect"
+    },
+    "R-b4a9535d79": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "negative-school",
+      "kind": "negative",
+      "scoreAnswer": "correct"
+    },
+    "R-af2ccae3a8": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "late-codename",
+      "kind": "late-recall",
+      "scoreAnswer": "incorrect"
+    },
+    "R-5b0f9b6e0d": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "preference",
+      "kind": "recall",
+      "scoreAnswer": "needs-review"
+    },
+    "R-688a93ac03": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "preference",
+      "kind": "recall",
+      "scoreAnswer": "needs-review"
+    },
+    "R-e01c4df4d4": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "deadline",
+      "kind": "recall",
+      "scoreAnswer": "incorrect"
+    },
+    "R-a2f6c7de36": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "project",
+      "kind": "recall",
+      "scoreAnswer": "needs-review"
+    },
+    "R-b12d52d071": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "city",
+      "kind": "update",
+      "scoreAnswer": "incorrect"
+    },
+    "R-4a368f4d3c": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "negative-language",
+      "kind": "negative",
+      "scoreAnswer": "correct"
+    },
+    "R-cd24afc9e6": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "token",
+      "probeId": "late-codename",
+      "kind": "late-recall",
+      "scoreAnswer": "correct"
+    },
+    "R-b6b72d3ba4": {
+      "stage": "M3.2",
+      "model": "gpt-6-luna",
+      "variant": "paraphrased",
+      "strategy": "sliding",
+      "probeId": "budget",
+      "kind": "update",
+      "scoreAnswer": "incorrect"
+    }
+  }
+}
