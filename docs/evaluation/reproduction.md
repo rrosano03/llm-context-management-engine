@@ -10,7 +10,7 @@ All commands are run from the repository root. Every `npm run`, `npm test` and `
 
 ### 1. Install
 
-Requirements: Node.js ≥ 22.13 (verified locally on Node 22 and Node 24, macOS), npm.
+Requirements: Node.js ≥ 22.13 (verified on Node 22 and Node 24, locally on macOS and in CI on Ubuntu 24.04), npm.
 
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund

@@ -1,4 +1,5 @@
 # LLM Context Management Engine
+[![CI](https://github.com/rrosano03/llm-context-management-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/rrosano03/llm-context-management-engine/actions/workflows/ci.yml)
 
 A chatbot in TypeScript (a command-line application, not a library) that stores every conversation in SQLite, resumes any session by its identifier, and keeps the context sent to the model within a token budget using four interchangeable strategies: full history, sliding window, token budget and incremental summarization.
 
@@ -19,7 +20,7 @@ A chatbot in TypeScript (a command-line application, not a library) that stores 
 | How it was run | **Tests, benchmark and offline evaluation:** deterministic, simulated LLM, no network. **Real-model evaluation:** OpenAI Chat Completions API, `gpt-6-luna` and `gpt-6.1-terra`, 3 Dec 2026, each stage run once |
 | Evidence level | E3, scripted experiment with stored outputs, run through the provider's API. The real-model evaluation, most of the engineering and the offline harness are **post-submission** work added after the original submission ([definitions](https://github.com/rrosano03/ai-engineering-lab/blob/main/docs/evidence-levels.md)). Reported at the level of the weakest link: n=1, AI-assisted blind review, no human reviewer |
 | What is reproducible | Tests, type check and the offline reports, with no API key. The paid stages cannot be re-run under protocol v1 (the runner refuses to overwrite results); their raw records, ledger export and summaries are stored in [`experiments/m3/results/`](experiments/m3/results/) |
-| Not included | No embeddings or cross-session long-term memory, no exact tokenizer, no authentication, not deployed. A GitHub Actions workflow is defined ([docs/ci.md](docs/ci.md)) but has not run remotely yet |
+| Not included | No embeddings or cross-session long-term memory, no exact tokenizer, no authentication, not deployed. CI ([docs/ci.md](docs/ci.md)) runs on Ubuntu with Node 22 and 24 but never calls a real model: the paid evaluation is not re-run there |
 
 ## Contents
 
@@ -231,7 +232,7 @@ Summary of the controls; the threat model, trust boundaries and the limits of ea
 
 ## 8. Quick start
 
-Requirements: Node.js ≥ 22.13 (uses the built-in `node:sqlite`; verified locally on Node 22 and Node 24, macOS). Everything below runs **offline, with no API key and no cost**.
+Requirements: Node.js ≥ 22.13 (uses the built-in `node:sqlite`; verified on Node 22 and Node 24, locally on macOS and in CI on Ubuntu 24.04). Everything below runs **offline, with no API key and no cost**.
 
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund
@@ -313,7 +314,7 @@ npm run eval -- --provider openai
 npm run smoke
 ```
 
-Both Node 22.23.5 and Node 24.22.1 were run locally on macOS (type check, tests, coverage, CLI with the mock provider, offline generators with byte-identical output, hygiene, manifest). Linux has not been run, and the CI workflow has not run on GitHub yet. Without a `.git` directory (for example a ZIP download), `npm test` still passes, but `ci:generated` and `ci:hygiene` need a git work tree.
+Both Node 22.23.5 and Node 24.22.1 were run locally on macOS (type check, tests, coverage, CLI with the mock provider, offline generators with byte-identical output, hygiene, manifest). The GitHub Actions workflow runs the same checks on Ubuntu 24.04 with Node 22.x and 24.x; its [first run](https://github.com/rrosano03/llm-context-management-engine/actions/runs/47351887140) (Node 22.23.5 and 24.22.3) passed every job, including the byte-identical regeneration of `docs/` and the manifest check. Without a `.git` directory (for example a ZIP download), `npm test` still passes, but `ci:generated` and `ci:hygiene` need a git work tree.
 
 Some CLI tests start the CLI as a child process in its own process group, with explicit deadlines; on a timeout the whole group is killed and the failure reports the phase, the process table and the output tails. An occasional timeout seen in one review run could not be reproduced in about 200 stressed runs (see [CLI test reliability in docs/ci.md](docs/ci.md#cli-test-reliability)); if one happens, re-run and keep the diagnosis.
 
@@ -398,7 +399,7 @@ Possible next steps, not commitments:
   3. binding the budget to a canonical ledger path (today a different `--ledger` path starts a fresh budget);
   4. opening the ledger read-only when exporting.
 - **Protocol v2:** force a compression after the injection turn; avoid truncation (shorter filler requests or a higher output cap, with a pre-registered rejection threshold); replay a fixed history so every combination sees the same conversation; fix the flawed probes and anchors; report availability by source; add a `full`/oracle ceiling on a subset; run at least 3 repetitions; add a human reviewer and a frozen reconciliation script; commit or tag the protocol before the first paid call.
-- **Product:** exact token counting once a verifiable tokenizer exists for the configured model; long-term memory across sessions (for example, semantic retrieval). CI exists ([docs/ci.md](docs/ci.md)) but has not run on GitHub yet; its first remote run is pending.
+- **Product:** exact token counting once a verifiable tokenizer exists for the configured model; long-term memory across sessions (for example, semantic retrieval).
 
 ## 13. Academic attribution and AI assistance
 

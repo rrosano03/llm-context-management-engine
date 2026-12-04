@@ -57,7 +57,7 @@ Without a git history (for example before the first commit), `ci:generated` exit
 
 `package.json` declares `engines.node >= 22.13`. CI covers Node 22.x and 24.x (the current LTS lines); the reproducibility, hygiene and audit jobs use 24.x only. The matrix uses floating `x` versions, so a new minor release can change results without any change in the repository.
 
-Node 22.23.5 and Node 24.22.1 were both run locally on macOS (arm64): `npm ci --ignore-scripts`, type check, tests, coverage, the CLI with the mock provider, regeneration of the offline benchmark, evaluation, demo and charts (byte-identical), the hygiene check and the manifest check. Linux (Ubuntu) has not been run: the first run on GitHub is the first check of that platform.
+Node 22.23.5 and Node 24.22.1 were both run locally on macOS (arm64): `npm ci --ignore-scripts`, type check, tests, coverage, the CLI with the mock provider, regeneration of the offline benchmark, evaluation, demo and charts (byte-identical), the hygiene check and the manifest check. On GitHub Actions (Ubuntu 24.04), the [first run](https://github.com/rrosano03/llm-context-management-engine/actions/runs/47351887140) passed every job: `test` on Node 22.23.5 and 24.22.3 (419 tests each; coverage 91.54% and 91.58% of lines), `reproducibility` (byte-identical `docs/` and the manifest check), `hygiene` and `audit` (0 vulnerabilities at the time).
 
 ## Install requirements
 
@@ -134,10 +134,10 @@ A pre-push hook is provided at `scripts/hooks/pre-push`. It runs `npm run ci:hyg
 
 ## Known limitations
 
-- **Local validation is not a GitHub Actions run.** The workflow was checked with `actionlint` 1.7.12 (release binary, checksum and provenance attestation verified), which reported 0 findings; its shellcheck integration was not available, so the shell snippets in `run:` steps were not shellchecked. The workflow was also parsed as YAML and reviewed, and its commands were run by hand on a scratch copy. No remote setting (branch protection, required checks) is configured by this repository.
-- **The workflow has never run on GitHub, and Linux (Ubuntu) has not been run.** Node 22 and Node 24 were run locally on macOS only (see above). Differences that only show on Ubuntu (for example child-process or permission behaviour) would first appear in the first remote run.
+- **Workflow lint.** The workflow was checked with `actionlint` 1.7.12 (release binary, checksum and provenance attestation verified), which reported 0 findings; its shellcheck integration was not available, so the shell snippets in `run:` steps were not shellchecked. The workflow was also parsed as YAML and reviewed, and its commands were run by hand on a scratch copy. No branch protection or required status check is configured, so a red run does not block a merge by itself.
+- **One green run is one sample.** The Ubuntu jobs have passed, but timing-dependent child-process tests could still fail occasionally on a slower or busier runner (see [CLI test reliability](#cli-test-reliability)).
 - **The manifest checks have limits.** They detect unannounced changes to the frozen record and to the evidence files; they do not cover everything (see the frozen-manifest description above), do not protect against someone who can edit the repository and the checker together, do not prove the state at the time of the run, and do not prove that the frozen code is correct.
 - The identity check of `ci:hygiene` is inactive in CI (no git identity on the runner).
-- Byte-for-byte reproducibility of `docs/` was verified on macOS with Node 22 and Node 24. The generators write no dates or paths, but a different platform could in principle change a number format; the Ubuntu run is the first check of that.
+- Byte-for-byte reproducibility of `docs/` was verified on macOS with Node 22 and Node 24 and on Ubuntu 24.04 with Node 24 (the `reproducibility` job). Other platforms and Node versions are not checked.
 - `npm audit` depends on the registry being reachable and can fail for reasons outside the code.
 - The `hygiene` checks are heuristics (secret patterns, forbidden files); they do not replace review.

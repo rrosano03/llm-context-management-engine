@@ -67,7 +67,7 @@ These are findings, not threats; they are reported because they cut against the 
 
 ### M-1. Pre-registration is verifiable only locally
 
-The manifest was frozen 34 seconds before the first request, the frozen files still match their hashes, and the ledger is contiguous (ids 1–432) with no earlier runs. But there is no commit, tag or external timestamp: `frozenAt` is self-declared, and a third party cannot prove that no earlier run used another ledger or results directory. The evidence is consistent and shows no sign of tampering; it is just not independently verifiable.
+The manifest was frozen 34 seconds before the first request, the frozen files still match their hashes, and the ledger is contiguous (ids 1–432) with no earlier runs. But there is no commit, tag or external timestamp from the time of the run: the first commit and the `m3-v1` tag were created on 2026-12-04, after the run, and anchor the files only from that date. `frozenAt` is self-declared, and a third party cannot prove that no earlier run used another ledger or results directory. The evidence is consistent and shows no sign of tampering; it is just not independently verifiable.
 
 ### M-2. Availability and correctness are nearly redundant here
 
