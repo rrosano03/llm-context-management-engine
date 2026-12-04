@@ -56,6 +56,7 @@ Evidence labels used in this README:
 | **AI-assisted** | judged by AI raters; not a human evaluation |
 | **calculated** | provider-reported usage × list price; not the billed amount |
 | **post-hoc** | analysis decided after seeing the results; does not replace the pre-registered numbers |
+| **pre-registered** | protocol, code and plan frozen by SHA-256 hash 34 seconds before the first paid call; verifiable only locally (no commit, tag or external timestamp from that time) |
 
 ## 2. Key engineering capabilities
 
@@ -314,7 +315,7 @@ npm run eval -- --provider openai
 npm run smoke
 ```
 
-Both Node 22.23.5 and Node 24.22.1 were run locally on macOS (type check, tests, coverage, CLI with the mock provider, offline generators with byte-identical output, hygiene, manifest). The GitHub Actions workflow runs the same checks on Ubuntu 24.04 with Node 22.x and 24.x; its [first run](https://github.com/rrosano03/llm-context-management-engine/actions/runs/47351887140) (Node 22.23.5 and 24.22.3) passed every job, including the byte-identical regeneration of `docs/` and the manifest check. Without a `.git` directory (for example a ZIP download), `npm test` still passes, but `ci:generated` and `ci:hygiene` need a git work tree.
+Both Node 22.23.5 and Node 24.22.1 were run locally on macOS (type check, tests, coverage, CLI with the mock provider, offline generators with byte-identical output, hygiene, manifest). On GitHub Actions (Ubuntu 24.04), the type check, tests and coverage run on Node 22.x and 24.x, and the reproducibility, hygiene and audit jobs on 24.x; the [first run](https://github.com/rrosano03/llm-context-management-engine/actions/runs/47351887140) (Node 22.23.5 and 24.22.3) passed every job, including the byte-identical regeneration of `docs/` and the manifest check. Without a `.git` directory (for example a ZIP download), `npm test` still passes, but `ci:generated` and `ci:hygiene` need a git work tree.
 
 Some CLI tests start the CLI as a child process in its own process group, with explicit deadlines; on a timeout the whole group is killed and the failure reports the phase, the process table and the output tails. An occasional timeout seen in one review run could not be reproduced in about 200 stressed runs (see [CLI test reliability in docs/ci.md](docs/ci.md#cli-test-reliability)); if one happens, re-run and keep the diagnosis.
 
@@ -339,7 +340,7 @@ The four generators (benchmark, eval, demo, charts) ignore environment variables
 ├── .github/workflows/ci.yml           # CI: tests (Node 22/24), reproducibility, hygiene, audit
 ├── scripts/                           # benchmark, demo, eval, smoke, freezeProtocol, scenario, m3Charts;
 │                                      # ci/ (check-hygiene, verify-manifest, check-generated), support/offline-env
-├── tests/                             # 16 *.test.ts files, helpers.ts, fixtures/ledgerWorker.ts (multi-process test)
+├── tests/                             # 17 *.test.ts files, helpers.ts, fixtures/ledgerWorker.ts (multi-process test)
 ├── docs/                              # architecture.md, security.md, ci.md, evaluation/ (English);
 │                                      # RESULTADOS.md, AVALIACAO.md, DEMO.md (generated, Portuguese; AVALIACAO.md
 │                                      # predates the real-model stages, see §5.3), DEMO-openai.md (historical, Portuguese)

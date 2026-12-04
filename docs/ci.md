@@ -55,7 +55,7 @@ Without a git history (for example before the first commit), `ci:generated` exit
 
 ## Supported Node versions
 
-`package.json` declares `engines.node >= 22.13`. CI covers Node 22.x and 24.x (the current LTS lines); the reproducibility, hygiene and audit jobs use 24.x only. The matrix uses floating `x` versions, so a new minor release can change results without any change in the repository.
+`package.json` declares `engines.node >= 22.13`. CI covers Node 22.x and 24.x, two LTS lines; newer Node lines are not tested; the reproducibility, hygiene and audit jobs use 24.x only. The matrix uses floating `x` versions, so a new minor release can change results without any change in the repository.
 
 Node 22.23.5 and Node 24.22.1 were both run locally on macOS (arm64): `npm ci --ignore-scripts`, type check, tests, coverage, the CLI with the mock provider, regeneration of the offline benchmark, evaluation, demo and charts (byte-identical), the hygiene check and the manifest check. On GitHub Actions (Ubuntu 24.04), the [first run](https://github.com/rrosano03/llm-context-management-engine/actions/runs/47351887140) passed every job: `test` on Node 22.23.5 and 24.22.3 (419 tests each; coverage 91.54% and 91.58% of lines), `reproducibility` (byte-identical `docs/` and the manifest check), `hygiene` and `audit` (0 vulnerabilities at the time).
 
