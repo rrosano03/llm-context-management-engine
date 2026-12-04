@@ -154,10 +154,14 @@ describe('m3Charts: generated charts', () => {
       summaryOps.map((o) => o.compression.perTurn.n),
     );
     assert.deepEqual(
-      chart(markdown, 'Share of compressions whose summary was clipped to SUMMARY_MAX_TOKENS = 160'),
+      chart(markdown, 'Summaries clipped to SUMMARY_MAX_TOKENS = 160 (%)'),
       summaryOps.map((o) => Math.round((o.compression.clipped.n / o.compression.clipped.d) * 100)),
     );
     assert.match(markdown, /Total: 42\/66\./);
+    // The three charts with long run labels are horizontal; the per-strategy charts stay vertical.
+    assert.equal(markdown.match(/^xychart-beta horizontal$/gm)?.length, 3);
+    assert.equal(markdown.match(/^xychart-beta$/gm)?.length, 10);
+    assert.equal(markdown.match(/^%%\{init: .*"plotColorPalette": "#2f81f7".*\}%%$/gm)?.length, 13);
   });
 
   it('budget table reproduces the cumulative ledger snapshot of the last stage', () => {

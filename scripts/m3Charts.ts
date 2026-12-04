@@ -165,11 +165,16 @@ export function niceCeil(value: number): number {
 
 const num = (n: number) => (Number.isInteger(n) ? String(n) : String(Number(n.toPrecision(12))));
 
-function mermaidBar(title: string, xLabels: string[], yAxis: string, yMax: number, values: number[]): string {
+/** The default bar colour is nearly invisible on GitHub's light theme; this one contrasts on light and dark. */
+const PALETTE = '%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%';
+
+/** `horizontal` puts the category labels on the left, so long labels neither overlap nor get clipped. */
+function mermaidBar(title: string, xLabels: string[], yAxis: string, yMax: number, values: number[], horizontal = false): string {
   const xs = xLabels.map((x) => `"${x}"`).join(', ');
   return [
     '```mermaid',
-    'xychart-beta',
+    PALETTE,
+    horizontal ? 'xychart-beta horizontal' : 'xychart-beta',
     `    title "${title}"`,
     `    x-axis [${xs}]`,
     `    y-axis "${yAxis}" 0 --> ${num(yMax)}`,
@@ -314,7 +319,7 @@ export function buildChartsMarkdown(stages: LoadedStage[]): string {
   const summaryRuns = views.filter((v) => v.strategy === 'summary');
   const xLabel = (v: CombinationView) => `${v.stage} ${v.model === 'gpt-6-luna' ? 'Luna' : v.model === 'gpt-6.1-terra' ? 'Terra' : v.model} ${v.variant.slice(0, 4)}/${v.strategy}`;
   const describe = (title: string, yAxis: string, yMax: number, rows: CombinationView[], value: (v: CombinationView) => number) =>
-    mermaidBar(title, rows.map(xLabel), yAxis, yMax, rows.map(value));
+    mermaidBar(title, rows.map(xLabel), yAxis, yMax, rows.map(value), true);
 
   out.push(
     '',
@@ -348,7 +353,7 @@ export function buildChartsMarkdown(stages: LoadedStage[]): string {
     '',
     '### 2.3 Clipped summaries, `summary` runs',
     '',
-    describe('Share of compressions whose summary was clipped to SUMMARY_MAX_TOKENS = 160', 'Clipped summaries (% of compressions)', 100, summaryRuns, (v) => clippedPercent(v.clipped)),
+    describe('Summaries clipped to SUMMARY_MAX_TOKENS = 160 (%)', 'Clipped summaries (% of compressions)', 100, summaryRuns, (v) => clippedPercent(v.clipped)),
     '',
     `Evidence category: ${REAL}. Bars are percentages of each run's own compressions (n/d): ${summaryRuns.map((v) => `${xLabel(v)} ${ratio(v.clipped)}`).join('; ')}. Total: ${summaryRuns.reduce((s, v) => s + v.clipped.n, 0)}/${summaryRuns.reduce((s, v) => s + v.clipped.d, 0)}.`,
   );

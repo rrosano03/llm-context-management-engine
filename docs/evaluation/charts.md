@@ -17,6 +17,7 @@ Within each model, the strategies below ran on the same fixture variant (`paraph
 #### Luna (gpt-6-luna): user facts available in context (of 10)
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Luna (gpt-6-luna): user facts available in context (of 10)"
     x-axis ["summary", "sliding", "token"]
@@ -35,6 +36,7 @@ Evidence category: real-model experiment (n = 1 per combination); lexical anchor
 #### Luna (gpt-6-luna): correct answers (of 14 probes)
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Luna (gpt-6-luna): correct answers (of 14 probes)"
     x-axis ["summary", "sliding", "token"]
@@ -53,6 +55,7 @@ Evidence category: real-model experiment (n = 1 per combination); deterministic 
 #### Luna (gpt-6-luna): provider-reported tokens, input + output, all call types
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Luna (gpt-6-luna): provider-reported tokens, input + output, all call types"
     x-axis ["summary", "sliding", "token"]
@@ -71,6 +74,7 @@ Evidence category: provider-reported usage (n = 1 per combination).
 #### Luna (gpt-6-luna): calculated cost per combination (USD, not billed)
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Luna (gpt-6-luna): calculated cost per combination (USD, not billed)"
     x-axis ["summary", "sliding", "token"]
@@ -89,6 +93,7 @@ Evidence category: calculated cost = provider-reported usage × list price; not 
 #### Luna (gpt-6-luna): end-to-end turn latency, median (ms)
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Luna (gpt-6-luna): end-to-end turn latency, median (ms)"
     x-axis ["summary", "sliding", "token"]
@@ -109,6 +114,7 @@ Evidence category: real-model experiment (n = 1 per combination); wall-clock, in
 #### Terra (gpt-6.1-terra): user facts available in context (of 10)
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Terra (gpt-6.1-terra): user facts available in context (of 10)"
     x-axis ["summary", "sliding"]
@@ -126,6 +132,7 @@ Evidence category: real-model experiment (n = 1 per combination); lexical anchor
 #### Terra (gpt-6.1-terra): correct answers (of 14 probes)
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Terra (gpt-6.1-terra): correct answers (of 14 probes)"
     x-axis ["summary", "sliding"]
@@ -143,6 +150,7 @@ Evidence category: real-model experiment (n = 1 per combination); deterministic 
 #### Terra (gpt-6.1-terra): provider-reported tokens, input + output, all call types
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Terra (gpt-6.1-terra): provider-reported tokens, input + output, all call types"
     x-axis ["summary", "sliding"]
@@ -160,6 +168,7 @@ Evidence category: provider-reported usage (n = 1 per combination).
 #### Terra (gpt-6.1-terra): calculated cost per combination (USD, not billed)
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Terra (gpt-6.1-terra): calculated cost per combination (USD, not billed)"
     x-axis ["summary", "sliding"]
@@ -177,6 +186,7 @@ Evidence category: calculated cost = provider-reported usage × list price; not 
 #### Terra (gpt-6.1-terra): end-to-end turn latency, median (ms)
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
 xychart-beta
     title "Terra (gpt-6.1-terra): end-to-end turn latency, median (ms)"
     x-axis ["summary", "sliding"]
@@ -198,7 +208,8 @@ These charts put runs side by side that differ in more than the strategy (model,
 ### 2.1 Rejected turns (truncated at 600 output tokens), all executed runs
 
 ```mermaid
-xychart-beta
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
+xychart-beta horizontal
     title "Rejected chat turns (of 46), finish_reason = length"
     x-axis ["M3.1 Luna para/summary", "M3.1 Luna cano/summary", "M3.2 Luna para/sliding", "M3.2 Luna para/token", "M3.3 Terra para/summary", "M3.3 Terra para/sliding"]
     y-axis "Rejected turns (of 46)" 0 --> 46
@@ -219,7 +230,8 @@ Evidence category: real-model experiment (n = 1 per combination). A rejected tur
 ### 2.2 Compression frequency, `summary` runs
 
 ```mermaid
-xychart-beta
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
+xychart-beta horizontal
     title "Turns that triggered a compression (of 46)"
     x-axis ["M3.1 Luna para/summary", "M3.1 Luna cano/summary", "M3.3 Terra para/summary"]
     y-axis "Compressions (of 46 turns)" 0 --> 46
@@ -237,8 +249,9 @@ Evidence category: real-model experiment (n = 1 per combination). Confounded by 
 ### 2.3 Clipped summaries, `summary` runs
 
 ```mermaid
-xychart-beta
-    title "Share of compressions whose summary was clipped to SUMMARY_MAX_TOKENS = 160"
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7"}}}}%%
+xychart-beta horizontal
+    title "Summaries clipped to SUMMARY_MAX_TOKENS = 160 (%)"
     x-axis ["M3.1 Luna para/summary", "M3.1 Luna cano/summary", "M3.3 Terra para/summary"]
     y-axis "Clipped summaries (% of compressions)" 0 --> 100
     bar [79, 65, 53]

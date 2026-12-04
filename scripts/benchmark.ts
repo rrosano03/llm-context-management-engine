@@ -142,6 +142,8 @@ function toMarkdown(results: StrategyResult[], config: AppConfig): string {
 
   const chart = [
     '```mermaid',
+    // One colour per line (full, sliding, token, summary), readable on light and dark themes.
+    '%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2f81f7,#2da44e,#e5534b,#bf8700"}}}}%%',
     'xychart-beta',
     '  title "Tokens estimados de entrada por chamada de chat"',
     `  x-axis "Turno" [${full.perTurn.map((_, i) => i + 1).join(', ')}]`,
